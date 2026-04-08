@@ -14,7 +14,9 @@ import { MyDaemonProgramNode } from './my-daemon-program.node';
 import { MyDaemonApplicationNode } from '../my-daemon-application/my-daemon-application.node';
 import { VENDOR_ID, URCAP_ID } from '../../../generated/contribution-constants';
 
-const createProgramNodeLabel = (node: MyDaemonProgramNode): OptionalPromise<string> => 'My Daemon Program';
+const createProgramNodeLabel = (node: MyDaemonProgramNode): string => {
+    return `PopupType: "${node.parameters.popupType}" - ${node.parameters.blocking === true ? "Execution will halt" : "Execution will continue"}`;
+};
 
 const createProgramNode = (): OptionalPromise<MyDaemonProgramNode> => ({
     type: 'urcaps-r-us-my-daemon-my-daemon-program',

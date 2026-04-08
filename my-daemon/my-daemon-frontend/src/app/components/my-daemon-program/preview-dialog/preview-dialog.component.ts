@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { PreviewDialogData } from './preview-dialog.data';
 import { WebComponentDialogComponent } from '@universal-robots/contribution-api/angular';
 
 @Component({
@@ -9,7 +10,7 @@ import { WebComponentDialogComponent } from '@universal-robots/contribution-api/
 })
 export class PreviewDialogComponent implements WebComponentDialogComponent, OnInit {
     @Input()
-    inputData: unknown;
+    inputData: PreviewDialogData;
 
     @Output()
     outputDataChange = new EventEmitter();
@@ -19,7 +20,12 @@ export class PreviewDialogComponent implements WebComponentDialogComponent, OnIn
 
     constructor() {}
 
-    ngOnInit() {
+    ngOnInit(): void {
+        this.outputDataChange.emit(this.inputData);
+    }
+
+    onReverseButtonClick() {
+        this.inputData.blocking = !this.inputData.blocking;
         this.outputDataChange.emit(this.inputData);
     }
 }
