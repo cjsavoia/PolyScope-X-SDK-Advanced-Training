@@ -1,6 +1,5 @@
 /// <reference lib="webworker" />
 import {
-    AdvancedTranslatedProgramLabel,
     InsertionContext,
     OptionalPromise,
     ProgramBehaviors,
@@ -12,52 +11,40 @@ import {
 } from '@universal-robots/contribution-api';
 import { MyDaemonProgramNode } from './my-daemon-program.node';
 
-// programNodeLabel is required
-const createProgramNodeLabel = (node: MyDaemonProgramNode): AdvancedTranslatedProgramLabel => {
-    return [
-        {
-            type: 'primary',
-            translationKey: 'program-node-labels.my-daemon-program.nodeTitle',
-        },
-        {
-            type: 'secondary',
-            translationKey: 'program-node-labels.my-daemon-program.subTitle',
-            interpolateParams: { dynamicValue: 'some dynamic value' },
-        },
-    ];
-};
+const createProgramNodeLabel = (node: MyDaemonProgramNode): OptionalPromise<string> => 'My Daemon Program';
 
-// factory is required
 const createProgramNode = (): OptionalPromise<MyDaemonProgramNode> => ({
     type: 'urcaps-r-us-my-daemon-my-daemon-program',
     version: '1.0.0',
     lockChildren: false,
     allowsChildren: false,
     parameters: {
+        popupType: 'Info',
+        blocking: false,
     },
 });
 
-// generateCodeBeforeChildren is optional
-const generateScriptCodeBefore = (node: MyDaemonProgramNode): OptionalPromise<ScriptBuilder> => new ScriptBuilder();
+const generateScriptCodeBefore = (node: MyDaemonProgramNode): OptionalPromise<ScriptBuilder> => {
+    const builder = new ScriptBuilder();
+    builder.assign('my_daemon_message', `my_daemon.get_text()`);
+    builder.addStatements(
+        `popup(my_daemon_message,"Title",${node.parameters.popupType === "Warning" ? "True" : "False"},${node.parameters.popupType === "Error" ? "True" : "False"},${node.parameters.blocking === true ? "True" : "False"})`
+    );
+    return builder;
+};
 
-// generateCodeAfterChildren is optional
 const generateScriptCodeAfter = (node: MyDaemonProgramNode): OptionalPromise<ScriptBuilder> => new ScriptBuilder();
 
-// generateCodePreamble is optional
 const generatePreambleScriptCode = (node: MyDaemonProgramNode): OptionalPromise<ScriptBuilder> => new ScriptBuilder();
 
-// validator is optional
 const validate = (node: MyDaemonProgramNode, validationContext: ValidationContext): OptionalPromise<ValidationResponse> => ({
     isValid: true
 });
 
-// allowsChild is optional
 const allowChildInsert = (node: ProgramNode, childType: string): OptionalPromise<boolean> => true;
 
-// allowedInContext is optional
 const allowedInsert = (insertionContext: InsertionContext): OptionalPromise<boolean> => true;
 
-// upgradeNode is optional
 const nodeUpgrade = (loadedNode: ProgramNode): ProgramNode => loadedNode;
 
 const behaviors: ProgramBehaviors = {

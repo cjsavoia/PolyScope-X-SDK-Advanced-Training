@@ -6,25 +6,25 @@ import {
     ScriptBuilder
 } from '@universal-robots/contribution-api';
 import { MyDaemonApplicationNode } from './my-daemon-application.node';
+import { VENDOR_ID, URCAP_ID } from '../../../generated/contribution-constants';
 
-// factory is required
 const createApplicationNode = (): OptionalPromise<MyDaemonApplicationNode> => ({
-    type: 'urcaps-r-us-my-daemon-my-daemon-application',    // type is required
-    version: '1.0.0'     // version is required
+    type: 'urcaps-r-us-my-daemon-my-daemon-application',
+    version: '1.0.0'
 });
 
-// generatePreamble is optional
-const generatePreambleScriptCode = (node: MyDaemonApplicationNode): OptionalPromise<ScriptBuilder> => {
+const generatePreambleScriptCode = async (node: MyDaemonApplicationNode): Promise<ScriptBuilder> => {
     const builder = new ScriptBuilder();
+    const url = `servicegateway/${VENDOR_ID}/${URCAP_ID}/my-daemon-backend/xmlrpc`;
+    builder.assign('my_daemon', `rpc_factory("xmlrpc", "${location.protocol}//${url}/")`);
+    builder.addStatements(`my_daemon.set_text("${node.text}")`);
     return builder;
 };
 
-// upgradeNode is optional
 const upgradeApplicationNode
   = (loadedNode: ApplicationNode, defaultNode: MyDaemonApplicationNode): MyDaemonApplicationNode =>
       defaultNode;
 
-// downgradeNode is optional
 const downgradeApplicationNode
   = (loadedNode: ApplicationNode, defaultNode: MyDaemonApplicationNode): MyDaemonApplicationNode =>
       defaultNode;

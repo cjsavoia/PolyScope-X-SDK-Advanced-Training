@@ -18,6 +18,7 @@ export class MyDaemonProgramComponent implements OnChanges, ProgramPresenter {
     @Input() robotSettings: RobotSettings;
     @Input() contributedNode: MyDaemonProgramNode;
 
+    options = ['Info', 'Warning', 'Error'];
     applicationNode: MyDaemonApplicationNode;
 
     constructor(
