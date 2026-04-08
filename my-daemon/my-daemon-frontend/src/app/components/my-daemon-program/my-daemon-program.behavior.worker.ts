@@ -2,6 +2,7 @@
 import {
     InsertionContext,
     OptionalPromise,
+    ProgramBehaviorAPI,
     ProgramBehaviors,
     ProgramNode,
     registerProgramBehavior,
@@ -10,6 +11,8 @@ import {
     ValidationResponse
 } from '@universal-robots/contribution-api';
 import { MyDaemonProgramNode } from './my-daemon-program.node';
+import { MyDaemonApplicationNode } from '../my-daemon-application/my-daemon-application.node';
+import { VENDOR_ID, URCAP_ID } from '../../../generated/contribution-constants';
 
 const createProgramNodeLabel = (node: MyDaemonProgramNode): OptionalPromise<string> => 'My Daemon Program';
 
@@ -37,9 +40,13 @@ const generateScriptCodeAfter = (node: MyDaemonProgramNode): OptionalPromise<Scr
 
 const generatePreambleScriptCode = (node: MyDaemonProgramNode): OptionalPromise<ScriptBuilder> => new ScriptBuilder();
 
-const validate = (node: MyDaemonProgramNode, validationContext: ValidationContext): OptionalPromise<ValidationResponse> => ({
-    isValid: true
-});
+const validate = async (node: MyDaemonProgramNode, validationContext: ValidationContext): Promise<ValidationResponse> => {
+    const api = new ProgramBehaviorAPI(self);
+    const applicationNode = await api.applicationService.getApplicationNode(
+        `${VENDOR_ID}-${URCAP_ID}-my-daemon-application`
+    ) as MyDaemonApplicationNode;
+    return applicationNode.text ? { isValid: true } : { isValid: false };
+};
 
 const allowChildInsert = (node: ProgramNode, childType: string): OptionalPromise<boolean> => true;
 

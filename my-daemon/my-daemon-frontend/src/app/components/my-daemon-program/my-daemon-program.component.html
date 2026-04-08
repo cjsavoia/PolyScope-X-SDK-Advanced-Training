@@ -16,5 +16,10 @@
       [checked]="this.contributedNode.parameters.blocking"
       (handleChange)="this.contributedNode.parameters.blocking = $event; saveNode()"
     ></ur-checkbox>
+    <ur-button
+        [type]="applicationNode?.text !== undefined ? 'filled' : 'invalid'"
+        (handleClick)="openPreviewDialog()"
+        icon="external-link"
+    >Preview</ur-button>
 </div>
 }

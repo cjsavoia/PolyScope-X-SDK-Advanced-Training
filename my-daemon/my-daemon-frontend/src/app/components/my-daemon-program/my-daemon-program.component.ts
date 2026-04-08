@@ -58,6 +58,12 @@ export class MyDaemonProgramComponent implements OnChanges, ProgramPresenter {
         }
     }
 
+    async openPreviewDialog() {
+        await this.presenterAPI.dialogService.openCustomDialog(
+            `${VENDOR_ID}-${URCAP_ID}-preview-dialog`, null
+        );
+    }
+
     async saveNode() {
         this.cd.detectChanges();
         await this.presenterAPI.programNodeService.updateNode(this.contributedNode);
