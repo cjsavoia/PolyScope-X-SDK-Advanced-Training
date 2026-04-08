@@ -8,8 +8,12 @@ artifacts:
   webArchives:
   - id: "my-daemon-frontend"
     folder: "my-daemon-frontend"
-  
+
   containers:
   - id: "my-daemon-backend"
     image: "my-daemon-backend:latest"
-  
+    ingress:
+    - id: xmlrpc
+      containerPort: 40405
+      protocol: http
+      proxyUrl: /

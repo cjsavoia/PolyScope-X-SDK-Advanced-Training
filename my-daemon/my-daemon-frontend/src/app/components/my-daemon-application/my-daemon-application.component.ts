@@ -3,6 +3,8 @@ import { first } from 'rxjs/operators';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { ApplicationPresenterAPI, ApplicationPresenter, RobotSettings } from '@universal-robots/contribution-api';
 import { MyDaemonApplicationNode } from './my-daemon-application.node';
+import { XmlRpcClient } from '../xmlrpc/xmlrpc-client';
+import { VENDOR_ID, URCAP_ID } from '../../../generated/contribution-constants';
 
 @Component({
     templateUrl: './my-daemon-application.component.html',
@@ -11,12 +13,11 @@ import { MyDaemonApplicationNode } from './my-daemon-application.node';
     standalone: false
 })
 export class MyDaemonApplicationComponent implements ApplicationPresenter, OnChanges {
-    // applicationAPI is optional
     @Input() applicationAPI: ApplicationPresenterAPI;
-    // robotSettings is optional
     @Input() robotSettings: RobotSettings;
-    // applicationNode is required
     @Input() applicationNode: MyDaemonApplicationNode;
+
+    private xmlrpc: XmlRpcClient;
 
     constructor(
         protected readonly translateService: TranslateService,
@@ -44,11 +45,12 @@ export class MyDaemonApplicationComponent implements ApplicationPresenter, OnCha
                     this.cd.detectChanges();
                 });
         }
+
+        const url = this.applicationAPI.getContainerContributionURL(VENDOR_ID, URCAP_ID, 'my-daemon-backend', 'xmlrpc');
+        this.xmlrpc = new XmlRpcClient(`${location.protocol}//${url}/`);
+        this.xmlrpc.methodCall('get_text').then(res => console.log(res));
     }
 
-
-
-    // call saveNode to save node parameters
     saveNode() {
         this.cd.detectChanges();
         this.applicationAPI.applicationNodeService.updateNode(this.applicationNode);
