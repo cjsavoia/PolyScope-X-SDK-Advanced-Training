@@ -1,0 +1,28 @@
+{
+        "application": {
+          "nodes": {
+            "urcaps-r-us-my-daemon-my-daemon-application": {
+              "title": "My Daemon Application",
+              "supportiveText": "My Daemon Application - Supportive Text"
+              }
+        }
+    },
+        "program": {
+          "tree": {
+            "nodes": {
+              "urcaps-r-us-my-daemon-my-daemon-program": "My Daemon Program"
+          }
+        }
+      },
+        "program-node-labels": {
+            "my-daemon-program": {
+                "nodeTitle": "Node Title",
+                "subTitle": "Sub Title - {{ dynamicValue }}"
+            }
+        },
+        "smart-skills": {
+          "urcaps-r-us-my-daemon-my-daemon-smartskill": {
+            "title": "My Daemon Smartskill"
+            }
+    }
+}

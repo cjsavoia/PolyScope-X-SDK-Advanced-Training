@@ -1,0 +1,30 @@
+{
+  "applicationNodes": [ 
+    {
+      "translationPath": "assets/i18n/",
+      "behaviorURI": "my-daemon-application.worker.js",
+      "presenterURI": "main.js",
+      "componentTagName": "urcaps-r-us-my-daemon-my-daemon-application"
+    }
+    ],
+  "programNodes": [ 
+    {
+      "excludeFromToolbox": false,
+      "translationPath": "assets/i18n/",
+      "iconURI": "assets/icons/my-daemon.svg",
+      "behaviorURI": "my-daemon-program.worker.js",
+      "presenterURI": "main.js",
+      "componentTagName": "urcaps-r-us-my-daemon-my-daemon-program"
+    }],
+  "smartSkills": [ 
+    {
+      "name": "urcaps-r-us-my-daemon-my-daemon-smartskill",
+      "iconURI": "assets/icons/my-daemon.svg",
+      "presenterURI": "main.js",
+      "componentTagName": "urcaps-r-us-my-daemon-my-daemon-smartskill",
+      "behaviorURI": "my-daemon-smartskill.worker.js",
+      "translationPath": "assets/i18n/"
+    }],
+  "sidebarItems": [],
+  "operatorScreens": []
+}

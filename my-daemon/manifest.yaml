@@ -1,0 +1,15 @@
+metadata:
+  vendorID: "urcaps-r-us"
+  urcapID: "my-daemon"
+  vendorName: "urcaps-r-us"
+  urcapName: "My Daemon"
+  version: 1.0.0
+artifacts:
+  webArchives:
+  - id: "my-daemon-frontend"
+    folder: "my-daemon-frontend"
+  
+  containers:
+  - id: "my-daemon-backend"
+    image: "my-daemon-backend:latest"
+  
