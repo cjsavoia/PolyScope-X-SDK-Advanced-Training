@@ -48,7 +48,19 @@ export class MyDaemonApplicationComponent implements ApplicationPresenter, OnCha
 
         const url = this.applicationAPI.getContainerContributionURL(VENDOR_ID, URCAP_ID, 'my-daemon-backend', 'xmlrpc');
         this.xmlrpc = new XmlRpcClient(`${location.protocol}//${url}/`);
-        this.xmlrpc.methodCall('get_text').then(res => console.log(res));
+        if (this.applicationNode?.text) {
+            this.xmlrpc.methodCall('set_text', this.applicationNode.text)
+                .then(() => this.xmlrpc.methodCall('get_text'))
+                .then(res => console.log(res));
+        } else {
+            this.xmlrpc.methodCall('get_text').then(res => console.log(res));
+        }
+    }
+
+    onTextChanged($event: string) {
+        this.applicationNode.text = ($event && $event.trim() !== '') ? $event : undefined;
+        this.xmlrpc.methodCall('set_text', this.applicationNode.text);
+        this.saveNode();
     }
 
     saveNode() {

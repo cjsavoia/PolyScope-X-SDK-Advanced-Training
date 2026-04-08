@@ -1,4 +1,14 @@
-<div *ngIf="applicationNode" class="component">
+@if (applicationNode) {
+<div class="component">
     <div class="section">
+        <ur-dialog-input
+            [type]="'text'"
+            [disabled]="false"
+            [label]="'Text for popup'"
+            [placeholder]="'Enter text here'"
+            [value]="applicationNode.text"
+            (valueChanged)="onTextChanged($event)"
+        ></ur-dialog-input>
     </div>
 </div>
+}
