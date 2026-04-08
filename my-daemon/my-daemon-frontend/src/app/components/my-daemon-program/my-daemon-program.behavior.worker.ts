@@ -7,6 +7,7 @@ import {
     ProgramNode,
     registerProgramBehavior,
     ScriptBuilder,
+    TranslatedProgramLabelPart,
     ValidationContext,
     ValidationResponse
 } from '@universal-robots/contribution-api';
@@ -14,8 +15,21 @@ import { MyDaemonProgramNode } from './my-daemon-program.node';
 import { MyDaemonApplicationNode } from '../my-daemon-application/my-daemon-application.node';
 import { VENDOR_ID, URCAP_ID } from '../../../generated/contribution-constants';
 
-const createProgramNodeLabel = (node: MyDaemonProgramNode): string => {
-    return `PopupType: "${node.parameters.popupType}" - ${node.parameters.blocking === true ? "Execution will halt" : "Execution will continue"}`;
+const createProgramNodeLabel = (node: MyDaemonProgramNode): OptionalPromise<TranslatedProgramLabelPart[]> => {
+    const popupTypePart: TranslatedProgramLabelPart = {
+        type: 'primary',
+        translationKey: 'program.tree.nodes.node-title',
+        interpolateParams: {
+            titleInfo: node.parameters.popupType,
+        },
+    };
+    const blockingPart: TranslatedProgramLabelPart = {
+        type: 'secondary',
+        translationKey: node.parameters.blocking
+            ? 'program.tree.nodes.blocking'
+            : 'program.tree.nodes.non-blocking',
+    };
+    return [popupTypePart, blockingPart];
 };
 
 const createProgramNode = (): OptionalPromise<MyDaemonProgramNode> => ({

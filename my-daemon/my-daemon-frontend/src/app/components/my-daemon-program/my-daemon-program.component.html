@@ -1,6 +1,6 @@
 @if (contributedNode) {
 <div class="inline-component">
-    <p>Chose type of Popup:</p>
+    <p>{{ 'program.tree.nodes.choose-type-of-popup' | translate }}</p>
     <ur-radio-group
       [value]="this.contributedNode.parameters.popupType"
       (radioChange)="this.contributedNode.parameters.popupType = $event.value; saveNode()"
@@ -12,14 +12,16 @@
       }
     </ur-radio-group>
     <ur-checkbox
-      [label]="'Blocking?'"
+      [label]="'program.tree.nodes.blocking?' | translate"
       [checked]="this.contributedNode.parameters.blocking"
       (handleChange)="this.contributedNode.parameters.blocking = $event; saveNode()"
     ></ur-checkbox>
     <ur-button
-        [type]="applicationNode?.text !== undefined ? 'filled' : 'invalid'"
-        (handleClick)="openPreviewDialog()"
-        icon="external-link"
-    >Preview</ur-button>
+        (clicked)="openPreviewDialog()"
+        type="cta"
+        [disabled]="false"
+        icon="cube"
+        [active]="false"
+    >{{ 'program.tree.nodes.more' | translate }}</ur-button>
 </div>
 }

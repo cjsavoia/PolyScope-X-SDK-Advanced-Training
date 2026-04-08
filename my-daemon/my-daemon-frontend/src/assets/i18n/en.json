@@ -1,28 +1,30 @@
 {
-        "application": {
-          "nodes": {
+    "application": {
+        "nodes": {
             "urcaps-r-us-my-daemon-my-daemon-application": {
-              "title": "My Daemon Application",
-              "supportiveText": "My Daemon Application - Supportive Text"
-              }
+                "title": "My Daemon Application",
+                "supportiveText": "My Daemon Application - Supportive Text"
+            }
         }
     },
-        "program": {
-          "tree": {
+    "program": {
+        "tree": {
             "nodes": {
-              "urcaps-r-us-my-daemon-my-daemon-program": "My Daemon Program"
-          }
+                "urcaps-r-us-my-daemon-my-daemon-program": "My Daemon Program",
+                "blocking?": "Blocking?",
+                "blocking": "Blocking",
+                "non-blocking": "Non-blocking",
+                "more": "More",
+                "choose-type-of-popup": "Choose type of Popup:",
+                "node-title": "PopupType: {{titleInfo}}",
+                "execution-halt": "Execution will halt",
+                "execution-continue": "Execution will continue"
+            }
         }
-      },
-        "program-node-labels": {
-            "my-daemon-program": {
-                "nodeTitle": "Node Title",
-                "subTitle": "Sub Title - {{ dynamicValue }}"
-            }
-        },
-        "smart-skills": {
-          "urcaps-r-us-my-daemon-my-daemon-smartskill": {
+    },
+    "smart-skills": {
+        "urcaps-r-us-my-daemon-my-daemon-smartskill": {
             "title": "My Daemon Smartskill"
-            }
+        }
     }
 }
