@@ -3,6 +3,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { ProgramPresenter, ProgramPresenterAPI, RobotSettings } from '@universal-robots/contribution-api';
 import { MyDaemonProgramNode } from './my-daemon-program.node';
 import { first } from 'rxjs/operators';
+import { MyDaemonApplicationNode } from '../my-daemon-application/my-daemon-application.node';
+import { VENDOR_ID, URCAP_ID } from '../../../generated/contribution-constants';
 
 @Component({
     templateUrl: './my-daemon-program.component.html',
@@ -12,13 +14,11 @@ import { first } from 'rxjs/operators';
 })
 
 export class MyDaemonProgramComponent implements OnChanges, ProgramPresenter {
-    // presenterAPI is optional
     @Input() presenterAPI: ProgramPresenterAPI;
-
-    // robotSettings is optional
     @Input() robotSettings: RobotSettings;
-    // contributedNode is optional
     @Input() contributedNode: MyDaemonProgramNode;
+
+    applicationNode: MyDaemonApplicationNode;
 
     constructor(
         protected readonly translateService: TranslateService,
@@ -26,7 +26,16 @@ export class MyDaemonProgramComponent implements OnChanges, ProgramPresenter {
     ) {
     }
 
-    ngOnChanges(changes: SimpleChanges): void {
+    async ngOnChanges(changes: SimpleChanges): Promise<void> {
+        this.applicationNode = await this.presenterAPI.applicationService.getApplicationNode(
+            `${VENDOR_ID}-${URCAP_ID}-my-daemon-application`
+        ) as MyDaemonApplicationNode;
+
+        if (this.applicationNode && this.contributedNode) {
+            this.contributedNode.parameters.text = this.applicationNode.text ?? 'not set';
+            console.log(this.applicationNode.text);
+        }
+
         if (changes?.robotSettings) {
             if (!changes?.robotSettings?.currentValue) {
                 return;
@@ -48,7 +57,6 @@ export class MyDaemonProgramComponent implements OnChanges, ProgramPresenter {
         }
     }
 
-    // call saveNode to save node parameters
     async saveNode() {
         this.cd.detectChanges();
         await this.presenterAPI.programNodeService.updateNode(this.contributedNode);
