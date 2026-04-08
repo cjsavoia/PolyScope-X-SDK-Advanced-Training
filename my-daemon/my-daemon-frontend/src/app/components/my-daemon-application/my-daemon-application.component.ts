@@ -1,7 +1,7 @@
 import { TranslateService } from '@ngx-translate/core';
 import { first } from 'rxjs/operators';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnChanges, SimpleChanges } from '@angular/core';
-import { ApplicationPresenterAPI, ApplicationPresenter, RobotSettings } from '@universal-robots/contribution-api';
+import { ApplicationPresenterAPI, ApplicationPresenter, RobotSettings, PayloadLimits } from '@universal-robots/contribution-api';
 import { MyDaemonApplicationNode } from './my-daemon-application.node';
 import { XmlRpcClient } from '../xmlrpc/xmlrpc-client';
 import { VENDOR_ID, URCAP_ID } from '../../../generated/contribution-constants';
@@ -18,6 +18,7 @@ export class MyDaemonApplicationComponent implements ApplicationPresenter, OnCha
     @Input() applicationNode: MyDaemonApplicationNode;
 
     private xmlrpc: XmlRpcClient;
+    apiResponse: Promise<PayloadLimits> | null = null;
 
     constructor(
         protected readonly translateService: TranslateService,
@@ -61,6 +62,10 @@ export class MyDaemonApplicationComponent implements ApplicationPresenter, OnCha
         this.applicationNode.text = ($event && $event.trim() !== '') ? $event : undefined;
         this.xmlrpc.methodCall('set_text', this.applicationNode.text);
         this.saveNode();
+    }
+
+    onButtonPress(): void {
+        this.apiResponse = this.applicationAPI.safetyService.getPayloadLimits();
     }
 
     saveNode() {
