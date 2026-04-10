@@ -20,8 +20,18 @@ This repository contains the cumulative solutions for the PolyScope X Advanced U
 | `v1-task-05` | Add Preview Dialog | Validation, preview dialog component, dialog button |
 | `v1-task-06` | Fill Dialog with Data | Typed dialog data, dynamic program node label |
 | `v1-task-07` | Translate URCap | i18n with English and Japanese translations |
-| `v1-task-08` | Access the Robot Type | Safety service API integration |
+| `v1-task-08` | Accessing Services | Payload limits integration |
 | `v1-task-09` | Create Your Own Smart Skill | Smart Skill behavior and URScript |
+
+## Getting Help
+
+When you get stuck on a task, use these resources in order of increasing detail:
+
+1. **Hints** — Conceptual nudges in [`tips/task-XX/hints.md`](tips/) that tell you *what* to do without showing code
+2. **Snippets** — Code fragments in [`tips/task-XX/snippets/`](tips/) named after the target file
+3. **Full Solution** — Use `git diff` or `git checkout` to see the complete answer (see below)
+
+See [`tips/README.md`](tips/README.md) for full details.
 
 ## Usage
 
@@ -58,3 +68,13 @@ npm run install-urcap
 - **URCap ID**: `my-daemon`
 - **Frontend**: Angular
 - **Backend**: Python XMLRPC server (Docker container)
+
+### Compatibility
+
+| Solutions Branch | PolyScope X | SDK   | Slide Deck |
+|------------------|-------------|-------|------------|
+| `solutions/v1`   | 10.13       | 0.20.37 | *TBD*    |
+
+When updating the training for a new PolyScope X release, create a new
+`solutions/v2` branch with corresponding `v2-task-XX` tags and add a row
+to this table.
