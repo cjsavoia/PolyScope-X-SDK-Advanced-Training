@@ -29,16 +29,28 @@ When you get stuck on a task, use these resources in order of increasing detail:
 
 1. **Hints** — Conceptual nudges in [`tips/task-XX/hints.md`](tips/) that tell you *what* to do without showing code
 2. **Snippets** — Code fragments in [`tips/task-XX/snippets/`](tips/) named after the target file
-3. **Full Solution** — Use `git diff` or `git checkout` to see the complete answer (see below)
+3. **Full Solution** — Use `git diff` or `git switch --detach` on a task tag to see the complete answer (see below)
 
 See [`tips/README.md`](tips/README.md) for full details.
 
 ## Usage
 
-### View the solution after a specific task
+All commands below assume you are on your own working branch (e.g. `my-solution`)
+created from `main`. The tags `v1-task-00` … `v1-task-09` are stable checkpoints
+on the `solutions/v1` branch — you can reference them from anywhere without
+switching branches.
+
+### Compare your work to the official solution
 
 ```bash
-git checkout v1-task-04
+git diff v1-task-04
+```
+
+An empty diff means your code matches the task-4 solution. Scope to just the
+URCap code (ignoring README/tips noise) with:
+
+```bash
+git diff v1-task-04 -- my-daemon/
 ```
 
 ### See what changed for a specific task
@@ -47,10 +59,22 @@ git checkout v1-task-04
 git diff v1-task-03..v1-task-04
 ```
 
-### Compare your work to the official solution
+### Browse the solution in your editor
 
 ```bash
-git diff HEAD..v1-task-04
+git switch --detach v1-task-04   # detached HEAD — your branch is untouched
+# ... look around ...
+git switch -                     # return to your working branch
+```
+
+### Catch up if you fall behind
+
+Reset your working branch to the end-of-task-N state so you can start task N+1
+on the same footing as the rest of the class:
+
+```bash
+git stash                        # save any in-progress work (optional)
+git reset --hard v1-task-03      # your branch == task-3 solution
 ```
 
 ## Build and Deploy
